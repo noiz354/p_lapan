@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "compliance-agent"
+version = "0.1.0"
+description = "Automated Regulatory Compliance Tracker & Updater"
+requires-python = ">=3.10"
+license = {text = "Proprietary"}
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.1.0",
+]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "S", "B", "A", "COM", "C4", "DTZ", "ISC", "ICN", "PIE", "PT", "RSE", "RET", "SLF", "SIM", "TID", "TCH", "ARG", "PTH", "ERA"]
+ignore = ["S101", "S603", "S607"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S106"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+markers = [
+    "load_bearing: marks tests as load-bearing (deselect with '-m \"not load_bearing\"')",
+    "regulatory_accuracy: marks regulatory accuracy tests",
+    "audit_integrity: marks audit integrity tests",
+    "safe_rollout: marks safe rollout tests",
+]
+
+[tool.coverage.run]
+source = ["domain", "scanner", "regulations", "policies", "workflows", "findings", "audit", "api"]
+omit = ["tests/*"]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
